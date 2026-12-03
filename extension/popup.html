@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>SmartContext</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="popup">
+      <header class="header">
+        <div class="brand">
+          <div class="logo">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9l-3.6 3.1.9 4.7L12 14.7 8.2 16.8l.9-4.7L5.5 9l4.6-1.4L12 3z"/></svg>
+          </div>
+          <div class="brand-text">
+            <div class="brand-title">SmartContext</div>
+            <div class="brand-sub">Smart Capture — scroll · highlight · notes</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="settingsBtn" class="settings-btn" aria-label="Settings" title="Settings">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+          </button>
+          <kbd class="kbd">⌘⇧ S</kbd>
+        </div>
+      </header>
+
+      <div class="body">
+        <section class="settings-drawer" id="settingsDrawer" hidden>
+          <div class="settings-head">CLI Bridge</div>
+          <label class="settings-row">
+            <span class="settings-label">Enable CLI Bridge</span>
+            <span class="toggle-switch">
+              <input type="checkbox" id="cliToggle" />
+              <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            </span>
+          </label>
+          <div class="settings-row">
+            <span class="cli-status-wrap">
+              <span class="cli-dot disconnected" id="cliDot"><span class="cli-dot-ping"></span><span class="cli-dot-core"></span></span>
+              <span id="cliStatus">Disconnected</span>
+            </span>
+            <span class="cli-port">localhost:7842</span>
+          </div>
+          <div class="settings-hint">Run <code>smartcontext-server.py</code> to enable</div>
+        </section>
+
+        <div class="banner" id="banner">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg>
+          <p><b>Phase 2 Active!</b> Select text on any page before saving to capture highlights. Scroll position is saved automatically.</p>
+          <button class="banner-x" id="dismissBanner" aria-label="Dismiss">×</button>
+        </div>
+
+        <div class="storage-warn" id="storageWarning" hidden>
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+          <span>Storage getting full — consider exporting</span>
+        </div>
+
+        <div class="stats stats-4">
+          <div class="stat"><div class="stat-label">Contexts</div><div class="stat-value" id="statContexts">0</div></div>
+          <div class="stat"><div class="stat-label">Tabs</div><div class="stat-value" id="statTabs">0</div></div>
+          <div class="stat"><div class="stat-label">Highlights</div><div class="stat-value" id="statHighlights">0</div></div>
+          <div class="stat"><div class="stat-label">Time</div><div class="stat-value" id="statTime">~0h</div></div>
+        </div>
+
+        <div class="save-bar">
+          <div class="save-row">
+            <input id="nameInput" placeholder="Name this context…" />
+            <button id="saveBtn" class="btn-primary">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              <span id="saveBtnText">Save &amp; Freeze</span>
+            </button>
+          </div>
+          <div id="nameSuggestion" class="name-suggestion" hidden></div>
+          <div class="tag-row">
+            <span class="tag-label">Tag</span>
+            <div class="tag-dots" id="tagDots"></div>
+          </div>
+        </div>
+
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input id="searchInput" placeholder="Fuzzy search contexts, tabs, highlights…" />
+        </div>
+        <div class="filters" id="filters"></div>
+
+        <div class="toast" id="toast">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          <span id="toastText">Context saved &amp; frozen</span>
+        </div>
+
+        <div class="cards" id="cards"></div>
+      </div>
+
+      <footer class="footer">
+        <div class="foot-left">
+          <button id="exportBtn" class="btn-export" title="Export all contexts as Markdown">
+            <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+            <span id="exportBtnText">Export MD</span>
+          </button>
+          <span><b id="footContexts">0</b> contexts · <b id="footTabs">0</b> tabs</span>
+        </div>
+        <span class="status"><span class="dot"><span class="dot-ping"></span><span class="dot-core"></span></span>Local storage active</span>
+      </footer>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
