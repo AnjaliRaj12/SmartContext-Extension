@@ -173,9 +173,17 @@ The popup displays site icons using Google's favicon service (`google.com/s2/fav
 
 Issues and pull requests are welcome. For bigger changes, open an issue first to discuss what you would like to change.
 
+## 👩‍💻 Author
+
+**Anjali Raj** — B.Tech Computer Science student, aspiring Data Analyst.
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/anjali-raj-7836a92a3) [![GitHub](https://img.shields.io/badge/GitHub-AnjaliRaj12-181717?logo=github&logoColor=white)](https://github.com/AnjaliRaj12)
+
+Connect with me on [LinkedIn](https://www.linkedin.com/in/anjali-raj-7836a92a3).
+
 ## 📄 License
 
-[MIT](LICENSE) © 2026 Anjali Raj
+[MIT](LICENSE) © 2026 [Anjali Raj](https://www.linkedin.com/in/anjali-raj-7836a92a3)
 
 ---
 
