@@ -116,11 +116,11 @@ Then open the extension → ⚙️ **Settings** → enable **CLI Bridge**. The s
 
 ```mermaid
 flowchart LR
-    A[popup.js] -->|chrome.tabs| B[List tabs in the window]
-    A -->|chrome.scripting| C[Read scroll + selection from each page]
-    A -->|chrome.storage.local| D[(Save the context)]
-    A -.->|fetch, optional| E[FastAPI bridge]
-    E -.-> F[~/.smartcontext/contexts.json]
+    A["popup.js"] -->|"chrome.tabs"| B["List tabs in the window"]
+    A -->|"chrome.scripting"| C["Read scroll and selection from each page"]
+    A -->|"chrome.storage.local"| D["Save the context"]
+    A -.->|"fetch (optional)"| E["FastAPI bridge"]
+    E -.-> F["contexts.json file"]
 ```
 
 Restoring opens a new window, waits for each tab to finish loading, scrolls to the saved offset and wraps the saved text in a fading `<mark>`. More detail in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
